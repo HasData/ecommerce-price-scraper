@@ -1,5 +1,9 @@
 # Price Scraping Toolkit
 
+To get pages without running browsers and proxies yourself, use the [Web Scraping API](https://hasdata.com/apis/web-scraping-api?utm_source=github&utm_medium=syndication&utm_campaign=ecommerce-price-scraper) from HasData.
+
+[Get an API key](https://app.hasdata.com/sign-up?utm_source=github&utm_medium=syndication&utm_campaign=ecommerce-price-scraper) | [API documentation](https://docs.hasdata.com/apis/web-scraping-api/quickstart?utm_source=github&utm_medium=syndication&utm_campaign=ecommerce-price-scraper)
+
 ![Python 3.11 or newer badge](https://img.shields.io/badge/python-3.11+-blue)
 
 [![HasData, the web scraping API behind the proxy and AI examples](banner.png)](https://hasdata.com/?utm_source=github&utm_medium=syndication&utm_campaign=price-scraping&utm_content=ecommerce-price-scraper-readme)
