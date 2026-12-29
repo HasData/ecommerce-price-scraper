@@ -6,6 +6,10 @@
 
 Eight Python scripts for extracting, normalizing, and monitoring e-commerce pricing data. Each one is a standalone example around a single failure mode of price scraping.
 
+Examples 04, 06 and 08 call the [HasData Web Scraping API](https://hasdata.com/apis/web-scraping-api?utm_source=github&utm_medium=syndication&utm_campaign=price-scraping&utm_content=ecommerce-price-scraper-readme-link). Example 06 asks it for structured price fields, and example 08 compares prices across countries.
+
+[Get an API key](https://app.hasdata.com/sign-up?utm_source=github&utm_medium=syndication&utm_campaign=price-scraping&utm_content=ecommerce-price-scraper-readme-link) · [API documentation](https://docs.hasdata.com/apis/web-scraping-api/llm-extraction?utm_source=github&utm_medium=syndication&utm_campaign=price-scraping&utm_content=ecommerce-price-scraper-readme-link)
+
 ## Features
 
 - **Multi-locale price normalization** (US/EU formats)
