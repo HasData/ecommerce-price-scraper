@@ -36,11 +36,11 @@ examples/
 └── 08_geo_pricing_audit.py      # Compare prices across regions
 ```
 
-Scripts 05 through 08 need either Playwright or an API key, the rest run offline.
+Scripts 04, 06 and 08 need an API key. Script 05 uses Playwright. The others run offline.
 
 ## Quick Start
 
-Install once, then import any example as a module.
+Run the snippets below from the repository root. The numbered modules load through `import_module`.
 
 ### Installation
 
@@ -58,7 +58,9 @@ The same function reads US and EU formats.
 
 ```python
 from decimal import Decimal
-from examples.price_normalization import normalize_price
+from importlib import import_module
+
+normalize_price = import_module("examples.01_price_normalization").normalize_price
 
 # US format
 price_us = normalize_price("$1,234.56", locale_hint="US")
@@ -80,21 +82,26 @@ AUTO mode reads the separator order instead of trusting a locale.
 Deal pages bury the live price in was-now strings.
 
 ```python
-from examples.marketing_cleanup import extract_clean_price
+from importlib import import_module
+
+extract_clean_price = import_module("examples.02_marketing_cleanup").extract_clean_price
 
 html = "Was $129.99 Now $99.99 (Save $30)"
 clean_price = extract_clean_price(html)
 # → Decimal('99.99')
 ```
 
-The cleaner keeps the last price in the string, which is the live one on deal layouts.
+The cleaner removes the old price and savings before reading the current price.
 
 ### Monitoring Price Drops
 
 Two saves and a check is the whole loop.
 
 ```python
-from examples.price_monitoring import PriceTracker
+from decimal import Decimal
+from importlib import import_module
+
+PriceTracker = import_module("examples.07_price_monitoring").PriceTracker
 
 tracker = PriceTracker()
 tracker.save("https://demo.nopcommerce.com/camera-photo", Decimal("249.99"))
@@ -189,5 +196,5 @@ These scripts are for **educational purposes** only. Check our [legal guidance o
 ## 📎 More Resources
 
 * Guide: [How to Scrape Prices with Python](https://hasdata.com/blog/price-scraping?utm_source=github&utm_medium=syndication&utm_campaign=price-scraping&utm_content=ecommerce-price-scraper-readme)
-* Discord: [Join the community](https://discord.com/invite/QeuPtWpkAt)
+* Discord: [Join the community](https://hasdata.com/join-discord)
 * Star this repo if helpful ⭐
