@@ -39,7 +39,8 @@ def extract_currency(text_snippet, proxy_country=None):
             return code
     
     # Strategy 2: Symbol Lookup with Geo-Context Override
-    for symbol, default_iso in CURRENCY_MAP.items():
+    # Longer symbols first, so "C$", "R$" and "A$" match before the bare "$"
+    for symbol, default_iso in sorted(CURRENCY_MAP.items(), key=lambda item: -len(item[0])):
         if symbol in text_snippet:
             
             # Handle the generic Dollar Sign '$'

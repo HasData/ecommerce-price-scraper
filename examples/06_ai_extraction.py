@@ -52,8 +52,9 @@ response = requests.post(
 def normalize_price(price_str):
     if not price_str:
         return None
-    clean = re.sub(r"[^\d.]", "", price_str)
-    return str(Decimal(clean)) if clean else None
+    # Take the first number, so a range like "$19.99 - $24.99" gives 19.99
+    match = re.search(r"\d[\d,]*(?:\.\d+)?", price_str)
+    return str(Decimal(match.group().replace(",", ""))) if match else None
 
 if response.status_code == 200:
     data = response.json()
@@ -77,11 +78,11 @@ if response.status_code == 200:
 
     for r in rows:
         print(
-            f"{r['variant'][:45]:45} | "
-            f"{r['current_price']:10} | "
-            f"{r['original_price']:10} | "
-            f"{r['currency']:3} | "
-            f"{r['availability']}"
+            f"{(r['variant'] or '-')[:45]:45} | "
+            f"{r['current_price'] or '-':10} | "
+            f"{r['original_price'] or '-':10} | "
+            f"{r['currency'] or '-':3} | "
+            f"{r['availability'] or '-'}"
         )
 
     with open("prices.json", "w", encoding="utf-8") as f:

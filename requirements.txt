@@ -4,6 +4,3 @@ beautifulsoup4>=4.12.0
 
 # Browser automation (optional - only for 05_api_interception.py)
 playwright>=1.40.0
-
-# Development
-pytest>=7.4.0  # For running tests

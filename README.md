@@ -165,11 +165,11 @@ Always use `Decimal` for price calculations, never `float`:
 
 ```python
 # ❌ BAD
-price = 19.99 * 0.85  # → 16.991499999999997
+price = 0.1 + 0.2  # → 0.30000000000000004
 
 # ✅ GOOD
 from decimal import Decimal
-price = Decimal("19.99") * Decimal("0.85")  # → 16.9915
+price = Decimal("0.1") + Decimal("0.2")  # → Decimal('0.3')
 ```
 
 The float error lands inside real invoices, which is why the rule has no exceptions.
@@ -190,8 +190,6 @@ These scripts are for **educational purposes** only. Check our [legal guidance o
 
 * Use random delays to mimic human behavior and avoid blocks.
 * Proxy support helps reduce rate limits and IP bans.
-* Scrapers export data in JSON format, ready to parse for further use.
-* Adjust max pages and URLs according to your scraping needs.
 
 ## 📎 More Resources
 
